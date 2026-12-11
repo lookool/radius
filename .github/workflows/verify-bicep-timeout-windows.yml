@@ -1,0 +1,27 @@
+name: Verify Bicep timeout on Windows
+on:
+  push:
+    branches:
+      - verify/bicep-timeout-windows-14084
+permissions:
+  contents: read
+jobs:
+  verify-bicep-timeout:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: 0811a9a1000a6077d4dc4aa1213bcde242dd85d7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - shell: pwsh
+        run: |
+          go version
+          if ((go env GOOS) -ne 'windows') { throw 'Expected a native Windows runner' }
+          go test ./pkg/cli/bicep/tools/ -run '^TestDownloadTimeoutPreservesExistingBinary$' -count=5 -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go test ./pkg/cli/bicep/tools/ -count=1
