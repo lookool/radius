@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          ref: 0811a9a1000a6077d4dc4aa1213bcde242dd85d7
+          ref: 2bffe0de39fd9ec83bbb3756e3ed6957e6527954
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version-file: go.mod
